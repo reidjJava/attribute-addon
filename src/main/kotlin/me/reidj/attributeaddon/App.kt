@@ -2,6 +2,7 @@ package me.reidj.attributeaddon
 
 import me.reidj.attributeaddon.attribute.DamageAttributeResolver
 import me.reidj.attributeaddon.listener.EntityDamageHandler
+import me.reidj.attributeaddon.manager.AttributesManager
 import me.reidj.pluginhelper.PluginHelperAPI
 import me.reidj.pluginhelper.config.MessageConfigurationManager
 import me.reidj.pluginhelper.plugin
@@ -11,6 +12,8 @@ lateinit var app: App
 
 class App : JavaPlugin() {
 
+    lateinit var attributesManager: AttributesManager
+
     override fun onEnable() {
         app = this
         plugin = this
@@ -18,6 +21,8 @@ class App : JavaPlugin() {
         createConfig()
 
         MessageConfigurationManager.message("messages")
+
+        attributesManager = AttributesManager(this)
 
         PluginHelperAPI.events(
             EntityDamageHandler()
