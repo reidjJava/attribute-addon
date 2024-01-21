@@ -4,6 +4,9 @@ import me.reidj.attributeaddon.command.impl.ApplyAttributeCommand
 import me.reidj.attributeaddon.command.impl.AttributeListCommand
 import me.reidj.attributeaddon.command.impl.ConfigReloadCommand
 import me.reidj.attributeaddon.listener.EntityDamageHandler
+import me.reidj.attributeaddon.listener.PlayerConnectionHandler
+import me.reidj.attributeaddon.listener.PlayerMoveHandler
+import me.reidj.attributeaddon.listener.PlayerRegenerationHandler
 import me.reidj.attributeaddon.manager.AttributesManager
 import me.reidj.pluginhelper.PluginHelperAPI
 import me.reidj.pluginhelper.config.MessageConfigurationManager
@@ -39,7 +42,10 @@ class App : JavaPlugin() {
         ).forEach { it.registerCommand() }
 
         PluginHelperAPI.events(
-            EntityDamageHandler()
+            EntityDamageHandler(),
+            PlayerConnectionHandler(),
+            PlayerMoveHandler(),
+            PlayerRegenerationHandler()
         )
     }
 
