@@ -2,9 +2,9 @@ package me.reidj.attributeaddon.command.impl
 
 import me.reidj.attributeaddon.attribute.Attributes
 import me.reidj.attributeaddon.command.ICommand
-import me.reidj.pluginhelper.PluginHelperAPI
-import me.reidj.pluginhelper.command.CommandExecutor
-import me.reidj.pluginhelper.command.CommandManager
+import me.reidj.hikari.HikariAPI
+import me.reidj.hikari.command.CommandExecutor
+import me.reidj.hikari.command.CommandManager
 import net.minecraft.server.v1_6_R3.NBTTagCompound
 import org.apache.commons.lang.math.NumberUtils
 import org.bukkit.Material
@@ -15,18 +15,18 @@ class ApplyAttributeCommand : ICommand {
     override fun registerCommand() {
         CommandManager.regCommand(object : CommandExecutor {
             override fun execute(player: Player, vararg args: String): String {
-                if (checkOp(player)) return PluginHelperAPI.error("Недостаточно прав!")
-                if (args.isEmpty()) return PluginHelperAPI.error("Укажите аргумент!")
+                if (checkOp(player)) return HikariAPI.error("Недостаточно прав!")
+                if (args.isEmpty()) return HikariAPI.error("Укажите аргумент!")
 
                 val arg = args[0]
 
                 if (!NumberUtils.isNumber(arg))
-                    return PluginHelperAPI.error("Вы использовали недопустимый символ!")
+                    return HikariAPI.error("Вы использовали недопустимый символ!")
 
                 val index = arg.toInt()
-                val itemInHand = player.itemInHand ?: return PluginHelperAPI.error("")
+                val itemInHand = player.itemInHand ?: return HikariAPI.error("")
 
-                if (itemInHand.type == Material.AIR) return PluginHelperAPI.error("Возьмите в руку предмет!")
+                if (itemInHand.type == Material.AIR) return HikariAPI.error("Возьмите в руку предмет!")
 
                 val craftItemStack = CraftItemStack.asNMSCopy(itemInHand).apply {
                     (tag ?: NBTTagCompound()).run {
@@ -37,7 +37,7 @@ class ApplyAttributeCommand : ICommand {
 
                 player.itemInHand = CraftItemStack.asCraftMirror(craftItemStack)
 
-                return PluginHelperAPI.fine("Успешно!")
+                return HikariAPI.fine("Успешно!")
             }
         }, "applyattribute", "aa")
     }

@@ -1,13 +1,15 @@
 package me.reidj.attributeaddon.attribute
 
 import me.reidj.attributeaddon.util.DelayUtil
-import me.reidj.pluginhelper.config.MessageConfigurationManager
-import me.reidj.pluginhelper.util.NumericalFormHandler
+import me.reidj.hikari.config.MessageConfigurationManager
+import me.reidj.hikari.util.NumericalFormHandler
 import org.bukkit.entity.Player
 import org.bukkit.entity.Projectile
 import org.bukkit.event.entity.EntityDamageByEntityEvent
 
 abstract class DamageAttributeResolver {
+
+    open val configurationPath = "attributes."
 
     abstract fun getCoolDown(): Long
 

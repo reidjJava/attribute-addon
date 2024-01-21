@@ -2,13 +2,17 @@ package me.reidj.attributeaddon.attribute.impl
 
 import me.reidj.attributeaddon.app
 import me.reidj.attributeaddon.attribute.DamageAttributeResolver
-import me.reidj.pluginhelper.scheduler.TaskScheduler
+import me.reidj.hikari.HikariAPI
+import me.reidj.hikari.scheduler.TaskScheduler
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.event.entity.EntityDamageByEntityEvent
 
 class ShadowEffect : DamageAttributeResolver() {
-    override fun getCoolDown() = app.attributesManager.shadowEffectCoolDown
+
+    override val configurationPath = super.configurationPath + "shadow_effect."
+
+    override fun getCoolDown() = HikariAPI.configLong("${configurationPath}coolDown")
 
     override fun onDamage(event: EntityDamageByEntityEvent): Pair<Player, Player>? {
         val pair = super.onDamage(event) ?: return null
@@ -17,7 +21,7 @@ class ShadowEffect : DamageAttributeResolver() {
         Bukkit.getOnlinePlayers().forEach { it.hidePlayer(damager) }
         app.vanishedPlayers.add(damager)
 
-        TaskScheduler.postpone(app.attributesManager.invisibilityDuration * 20L) {
+        TaskScheduler.postpone(HikariAPI.configLong("${configurationPath}durationInvisibility") * 20L) {
             Bukkit.getOnlinePlayers().forEach { it.showPlayer(damager) }
             app.vanishedPlayers.remove(damager)
         }

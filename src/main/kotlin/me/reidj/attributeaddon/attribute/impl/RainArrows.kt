@@ -1,20 +1,23 @@
 package me.reidj.attributeaddon.attribute.impl
 
-import me.reidj.attributeaddon.app
 import me.reidj.attributeaddon.attribute.DamageAttributeResolver
-import me.reidj.pluginhelper.scheduler.TaskScheduler
+import me.reidj.hikari.HikariAPI
+import me.reidj.hikari.scheduler.TaskScheduler
 import org.bukkit.entity.Player
 import org.bukkit.event.entity.EntityDamageByEntityEvent
 
 class RainArrows : DamageAttributeResolver() {
-    override fun getCoolDown() = app.attributesManager.rainArrowsCoolDown
+
+    override val configurationPath = super.configurationPath + "rain_arrows."
+
+    override fun getCoolDown() = HikariAPI.configLong("${configurationPath}coolDown")
 
     override fun onDamage(event: EntityDamageByEntityEvent): Pair<Player, Player>? {
         val pair = super.onDamage(event) ?: return null
         val entity = pair.second
 
         TaskScheduler.postpone(10) {
-            for (i in 0 until app.attributesManager.arrowStormArrowsAmount) {
+            for (i in 0 until HikariAPI.configInt("${configurationPath}arrowsAmount")) {
                 val headLocation = entity.eyeLocation
 
                 headLocation.add(0.0, 4.0, 0.0)
