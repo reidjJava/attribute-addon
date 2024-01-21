@@ -29,8 +29,9 @@ class EntityDamageHandler : Listener {
 
         if (!nbtTagCompound.hasKey("attributeaddon")) return
 
-        Attributes.entries
-            .filter { nbtTagCompound.getString("attributeaddon") == it.toLowerCase() }
-            .forEach { it.damageAttributeResolver.onDamage(this) }
+        val attributeName = nbtTagCompound.getString("attributeaddon")
+        val attribute = enumValues<Attributes>().find { it.toLowerCase() == attributeName }
+
+        attribute?.damageAttributeResolver?.onDamage(this)
     }
 }

@@ -16,3 +16,11 @@ dependencies {
     compileOnly fileTree(dir: 'libs', include: ['*.jar'])
     implementation files('libs/RPGPluginHelperAPI.jar')
 }
+
+afterEvaluate {
+    jar {
+        archiveBaseName.set 'AttributeAddonRework'
+        from configurations.runtimeClasspath.collect { it.directory ? it : zipTree(it) }
+        duplicatesStrategy DuplicatesStrategy.EXCLUDE
+    }
+}

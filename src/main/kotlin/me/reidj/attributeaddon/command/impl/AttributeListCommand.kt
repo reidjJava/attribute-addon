@@ -20,7 +20,7 @@ class AttributeListCommand : ICommand {
                     player.sendMessage(configurationSection.getString(".title") + " - aa " + index)
                 }
 
-                return PluginHelperAPI.fine("Успешно!")
+                return ""
             }
         }, "attributelist", "aal", "al")
     }

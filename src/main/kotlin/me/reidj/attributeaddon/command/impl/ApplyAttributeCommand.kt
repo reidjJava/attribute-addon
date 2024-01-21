@@ -35,10 +35,10 @@ class ApplyAttributeCommand : ICommand {
                     }
                 }
 
-                player.itemInHand = CraftItemStack.asBukkitCopy(craftItemStack)
+                player.itemInHand = CraftItemStack.asCraftMirror(craftItemStack)
 
                 return PluginHelperAPI.fine("Успешно!")
             }
-        }, "attributelist", "aal", "al")
+        }, "applyattribute", "aa")
     }
 }
