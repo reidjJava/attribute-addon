@@ -11,7 +11,6 @@ class PoisonStrike : DamageAttributeResolver() {
 
     private val poison = PotionEffect(PotionEffectType.POISON, 5 * 20, 0)
 
-
     override val configurationPath = super.configurationPath + "poison_strike."
 
     override fun getCoolDown() = HikariAPI.configLong("${configurationPath}coolDown")

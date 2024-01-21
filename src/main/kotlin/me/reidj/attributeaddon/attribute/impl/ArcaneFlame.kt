@@ -7,14 +7,14 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent
 
 class ArcaneFlame : DamageAttributeResolver() {
 
-    override val configurationPath = super.configurationPath + "arcane_flame"
+    override val configurationPath = super.configurationPath + "arcane_flame."
 
-    override fun getCoolDown() = HikariAPI.configLong("$configurationPath.coolDown")
+    override fun getCoolDown() = HikariAPI.configLong("${configurationPath}coolDown")
 
     override fun onDamage(event: EntityDamageByEntityEvent): Pair<Player, Player>? {
         val pair = super.onDamage(event) ?: return null
 
-        pair.second.fireTicks = HikariAPI.configInt("$configurationPath.fireTicks") * 20
+        pair.second.fireTicks = HikariAPI.configInt("${configurationPath}fireTicks") * 20
 
         return pair
     }

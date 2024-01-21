@@ -15,15 +15,15 @@ class LifeStrike : DamageAttributeResolver() {
     override fun onDamage(event: EntityDamageByEntityEvent): Pair<Player, Player>? {
         val pair = super.onDamage(event) ?: return null
         val entity = pair.second
-        var entityHealth =
-            MethodHandles.lookup().unreflect(EntityDamageByEntityEvent::class.java.getMethod("getHealth"))
-                .invoke(entity) as Double
-        val damage  =
-            MethodHandles.lookup().unreflect(EntityDamageByEntityEvent::class.java.getMethod("getDamage"))
-                .invoke(event) as Double
-        val entityMaxHealth  =
-            MethodHandles.lookup().unreflect(EntityDamageByEntityEvent::class.java.getMethod("getMaxHealth"))
-                .invoke(entity) as Double
+        var entityHealth = MethodHandles.lookup()
+            .unreflect(EntityDamageByEntityEvent::class.java.getMethod("getHealth"))
+            .invoke(entity) as Double
+        val damage = MethodHandles.lookup()
+            .unreflect(EntityDamageByEntityEvent::class.java.getMethod("getDamage"))
+            .invoke(event) as Double
+        val entityMaxHealth = MethodHandles.lookup()
+            .unreflect(EntityDamageByEntityEvent::class.java.getMethod("getMaxHealth"))
+            .invoke(entity) as Double
 
         entityHealth -= calculatePercentageDamage(entityMaxHealth, damage)
 
