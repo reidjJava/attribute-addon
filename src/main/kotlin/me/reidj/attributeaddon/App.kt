@@ -1,6 +1,8 @@
 package me.reidj.attributeaddon
 
 import me.reidj.attributeaddon.attribute.DamageAttributeResolver
+import me.reidj.attributeaddon.command.impl.ApplyAttributeCommand
+import me.reidj.attributeaddon.command.impl.AttributeListCommand
 import me.reidj.attributeaddon.listener.EntityDamageHandler
 import me.reidj.attributeaddon.manager.AttributesManager
 import me.reidj.pluginhelper.PluginHelperAPI
@@ -23,6 +25,11 @@ class App : JavaPlugin() {
         MessageConfigurationManager.message("messages")
 
         attributesManager = AttributesManager(this)
+
+        listOf(
+            AttributeListCommand(),
+            ApplyAttributeCommand()
+        ).forEach { it.registerCommand() }
 
         PluginHelperAPI.events(
             EntityDamageHandler()
