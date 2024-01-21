@@ -2,6 +2,7 @@ package me.reidj.attributeaddon
 
 import me.reidj.attributeaddon.command.impl.ApplyAttributeCommand
 import me.reidj.attributeaddon.command.impl.AttributeListCommand
+import me.reidj.attributeaddon.command.impl.ConfigReloadCommand
 import me.reidj.attributeaddon.listener.EntityDamageHandler
 import me.reidj.attributeaddon.manager.AttributesManager
 import me.reidj.pluginhelper.PluginHelperAPI
@@ -33,7 +34,8 @@ class App : JavaPlugin() {
 
         listOf(
             AttributeListCommand(),
-            ApplyAttributeCommand()
+            ApplyAttributeCommand(),
+            ConfigReloadCommand()
         ).forEach { it.registerCommand() }
 
         PluginHelperAPI.events(
