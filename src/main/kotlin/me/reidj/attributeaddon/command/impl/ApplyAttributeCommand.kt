@@ -24,14 +24,13 @@ class ApplyAttributeCommand : ICommand {
                     return PluginHelperAPI.error("Вы использовали недопустимый символ!")
 
                 val index = arg.toInt()
-                val itemInHand = player.itemInHand
+                val itemInHand = player.itemInHand ?: return PluginHelperAPI.error("")
 
-                if (itemInHand == null || itemInHand.type == Material.AIR)
-                    return PluginHelperAPI.error("Возьмите в руку предмет!")
+                if (itemInHand.type == Material.AIR) return PluginHelperAPI.error("Возьмите в руку предмет!")
 
                 val craftItemStack = CraftItemStack.asNMSCopy(itemInHand).apply {
                     (tag ?: NBTTagCompound()).run {
-                        setString("attributeaddon", Attributes.entries[index].name.lowercase())
+                        setString("attributeaddon", Attributes.entries[index].toLowerCase())
                         setTag(this)
                     }
                 }
