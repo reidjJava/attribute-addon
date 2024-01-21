@@ -1,5 +1,8 @@
 package me.reidj.attributeaddon
 
+import me.reidj.attributeaddon.attribute.DamageAttributeResolver
+import me.reidj.attributeaddon.listener.EntityDamageHandler
+import me.reidj.pluginhelper.PluginHelperAPI
 import me.reidj.pluginhelper.config.MessageConfigurationManager
 import me.reidj.pluginhelper.plugin
 import org.bukkit.plugin.java.JavaPlugin
@@ -15,6 +18,10 @@ class App : JavaPlugin() {
         createConfig()
 
         MessageConfigurationManager.message("messages")
+
+        PluginHelperAPI.events(
+            EntityDamageHandler()
+        )
     }
 
     private fun createConfig() {

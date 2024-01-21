@@ -7,12 +7,12 @@ object DelayUtil {
 
     private val attributesDelay = hashMapOf<UUID, Long>()
 
-    fun hasCountdown(uuid: UUID): Boolean {
+    fun hasCountDown(uuid: UUID): Boolean {
         val data = attributesDelay[uuid]
         return data != null && data > System.currentTimeMillis()
     }
 
-    fun setCountdown(uuid: UUID, value: Long) {
+    fun setCountDown(uuid: UUID, value: Long) {
         attributesDelay[uuid] = System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(value)
     }
 
