@@ -7,12 +7,12 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent
 
 class ArcaneFlame : DamageAttributeResolver() {
 
-    override fun getCoolDown() = app.attributesManager.arcaneFlameFireTicks
+    override fun getCoolDown() = app.attributesManager.arcaneFlameCoolDown
 
     override fun onDamage(event: EntityDamageByEntityEvent): Pair<Player, Player>? {
         val pair = super.onDamage(event) ?: return null
 
-        pair.second.fireTicks = 3 * 20
+        pair.second.fireTicks = app.attributesManager.arcaneFlameFireTicks * 20
 
         return pair
     }

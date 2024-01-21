@@ -16,8 +16,8 @@ class AttributeListCommand : ICommand {
 
                 val configurationSection = app.config.getConfigurationSection("attributes")
 
-                configurationSection.getKeys(false).forEachIndexed { index, _ ->
-                    player.sendMessage(configurationSection.getString(".title") + " - aa " + index)
+                configurationSection.getKeys(false).forEachIndexed { index, key ->
+                    player.sendMessage(configurationSection.getString("$key.title") + " - aa " + index)
                 }
 
                 return ""
