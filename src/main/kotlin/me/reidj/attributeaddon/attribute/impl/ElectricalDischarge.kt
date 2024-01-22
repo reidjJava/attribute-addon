@@ -13,7 +13,7 @@ class ElectricalDischarge : DamageAttributeResolver() {
 
     override fun onDamage(event: EntityDamageByEntityEvent): Pair<Player, Player>? {
         val pair = super.onDamage(event) ?: return null
-        val radius = HikariAPI.configDouble("radius")
+        val radius = HikariAPI.configDouble("${configurationPath}radius")
 
         pair.first.getNearbyEntities(radius, radius, radius)
             .filterIsInstance<Player>()
