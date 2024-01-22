@@ -14,6 +14,8 @@ class EntityDamageHandler : Listener {
 
     @EventHandler
     fun EntityDamageByEntityEvent.handle() {
+        if (damager !is Player) return
+
         val playerDamager =
             when (damager) {
                 is Projectile -> (damager as Projectile).shooter as Player
