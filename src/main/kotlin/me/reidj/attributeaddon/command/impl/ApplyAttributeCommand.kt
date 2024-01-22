@@ -3,6 +3,7 @@ package me.reidj.attributeaddon.command.impl
 import me.reidj.attributeaddon.attribute.Attributes
 import me.reidj.attributeaddon.command.ICommand
 import me.reidj.hikari.HikariAPI
+import me.reidj.hikari.HikariAPI.Companion.nbt
 import me.reidj.hikari.command.CommandExecutor
 import me.reidj.hikari.command.CommandManager
 import net.minecraft.server.v1_6_R3.NBTTagCompound
@@ -28,14 +29,8 @@ class ApplyAttributeCommand : ICommand {
 
                 if (itemInHand.type == Material.AIR) return HikariAPI.error("Возьмите в руку предмет!")
 
-                val craftItemStack = CraftItemStack.asNMSCopy(itemInHand).apply {
-                    (tag ?: NBTTagCompound()).run {
-                        setString("attributeaddon", Attributes.entries[index].toLowerCase())
-                        setTag(this)
-                    }
-                }
 
-                player.itemInHand = CraftItemStack.asCraftMirror(craftItemStack)
+                player.itemInHand = itemInHand.nbt("attributeaddon", Attributes.entries[index].toLowerCase())
 
                 return HikariAPI.fine("Успешно!")
             }
