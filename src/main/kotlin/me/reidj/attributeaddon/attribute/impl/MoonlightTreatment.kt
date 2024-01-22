@@ -17,10 +17,10 @@ class MoonlightTreatment : DamageAttributeResolver() {
         val pair = super.onDamage(event) ?: return null
         val damager = pair.first
         val damagerHealth = MethodHandles.lookup()
-            .unreflect(EntityDamageByEntityEvent::class.java.getMethod("getHealth"))
+            .unreflect(Player::class.java.getMethod("getHealth"))
             .invoke(damager) as Double
         val damagerMaxHealth = MethodHandles.lookup()
-            .unreflect(EntityDamageByEntityEvent::class.java.getMethod("getMaxHealth"))
+            .unreflect(Player::class.java.getMethod("getMaxHealth"))
             .invoke(damager) as Double
 
         damager.setHealth(
