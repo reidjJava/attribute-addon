@@ -19,7 +19,7 @@ dependencies {
 
 afterEvaluate {
     jar {
-        archiveBaseName.set 'AttributeAddonRework'
+        archiveBaseName.set 'AttributeAddon'
         from configurations.runtimeClasspath.collect { it.directory ? it : zipTree(it) }
         duplicatesStrategy DuplicatesStrategy.EXCLUDE
     }
