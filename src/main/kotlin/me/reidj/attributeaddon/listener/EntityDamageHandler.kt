@@ -14,14 +14,15 @@ class EntityDamageHandler : Listener {
 
     @EventHandler
     fun EntityDamageByEntityEvent.handle() {
-        if (damager !is Player) return
-
         val playerDamager =
             when (damager) {
-                is Projectile -> (damager as Projectile).shooter as Player
+                is Projectile -> {
+                    val shooter = (damager as Projectile).shooter
+                    if (shooter is Player) shooter else null
+                }
                 is Player -> damager as Player
                 else -> null ?: return
-            }
+            } ?: return
 
         val itemInHand = playerDamager.itemInHand ?: return
 

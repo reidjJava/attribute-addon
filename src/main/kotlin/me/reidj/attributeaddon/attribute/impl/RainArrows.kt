@@ -20,13 +20,11 @@ class RainArrows : DamageAttributeResolver() {
             for (i in 0 until HikariAPI.configInt("${configurationPath}arrowsAmount")) {
                 val headLocation = entity.eyeLocation
 
-                headLocation.add(0.0, 4.0, 0.0)
-
                 val offsetX = (Math.random() - 0.5) * 2
                 val offsetY = (Math.random() - 0.5) * 2
                 val offsetZ = (Math.random() - 0.5) * 2
 
-                val spawnLocation = headLocation.clone().add(offsetX, offsetY, offsetZ)
+                val spawnLocation = headLocation.clone().add(0.0, 2.0, 0.0).add(offsetX, offsetY, offsetZ)
 
                 entity.world.spawnArrow(spawnLocation, entity.location.direction, 0.0f, 1F)
             }
